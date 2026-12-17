@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparaison Claude ChatGPT</title>
+<meta name="description" content="Claude ou ChatGPT ? Comparatif des forces, des faiblesses et des usages, pour des ingénieurs pédagogiques et des producteurs de contenu multimédia.">
+<style>
+  :root{
+    --ink:#1d2330; --muted:#5b6475; --line:#e3e6ec; --bg:#f7f7f4; --card:#ffffff;
+    --gpt:#0f7a63; --gpt-soft:#e4f3ef;
+    --cl:#b4542f; --cl-soft:#f8e9e2;
+    --accent:#2d3a8c;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header.hero{background:var(--ink);color:#fff;padding:72px 0 56px}
+  .hero .kicker{text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:#c9ceda;margin:0 0 14px}
+  .hero h1{font-size:clamp(34px,5.4vw,56px);line-height:1.08;margin:0 0 18px;font-weight:750;letter-spacing:-.02em}
+  .hero h1 .c{color:#f0a07e} .hero h1 .g{color:#6fd3b6}
+  .hero p.lead{font-size:20px;max-width:720px;color:#eef0f4;margin:0}
+  .hero .meta{margin-top:28px;font-size:14px;color:#c9ceda}
+  nav.toc{position:sticky;top:0;z-index:10;background:rgba(247,247,244,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav.toc ul{list-style:none;margin:0;padding:12px 0;display:flex;gap:22px;overflow-x:auto;white-space:nowrap;font-size:15px}
+  nav.toc a{color:var(--muted);text-decoration:none;font-weight:550}
+  nav.toc a:hover{color:var(--ink)}
+  section{padding:56px 0 8px}
+  h2{font-size:30px;letter-spacing:-.01em;margin:0 0 8px}
+  h2 + p.sub{color:var(--muted);margin:0 0 26px;max-width:760px}
+  .notice{background:#fff8e6;border:1px solid #f1dca5;border-radius:12px;padding:18px 22px;margin:36px 0 0;font-size:16px}
+  .notice strong{display:block;margin-bottom:4px}
+  /* Tableaux */
+  .table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+  table{border-collapse:collapse;width:100%;min-width:720px;font-size:16px}
+  th,td{padding:14px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:none}
+  thead th{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:#fafbfc}
+  thead th.gpt{color:var(--gpt)} thead th.cl{color:var(--cl)}
+  tbody th{font-weight:650;width:24%}
+  td.win-gpt{background:var(--gpt-soft)} td.win-cl{background:var(--cl-soft)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:1px}
+  .tag.gpt{background:var(--gpt);color:#fff} .tag.cl{background:var(--cl);color:#fff} .tag.eq{background:#d8dbe3;color:var(--ink)}
+  .legend{font-size:14px;color:var(--muted);margin-top:12px}
+  .legend span{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px -1px 14px}
+  /* Cartes pour / contre */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .tool h3{margin:0;padding:18px 22px;font-size:22px;color:#fff}
+  .tool.gpt h3{background:var(--gpt)} .tool.cl h3{background:var(--cl)}
+  .tool .body{padding:6px 22px 20px}
+  .tool h4{font-size:15px;text-transform:uppercase;letter-spacing:.06em;margin:18px 0 8px}
+  .tool h4.pro{color:#2b7a3b} .tool h4.con{color:#a33a3a}
+  .tool ul{margin:0;padding-left:20px} .tool li{margin:6px 0}
+  /* Choix par usage */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+  .filters button{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;cursor:pointer;color:var(--ink)}
+  .filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .uses{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .use{background:#fff;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;padding:16px 18px}
+  .use.gpt{border-left-color:var(--gpt)} .use.cl{border-left-color:var(--cl)}
+  .use .task{font-weight:600;margin-bottom:6px}
+  .use .who{font-size:14px;font-weight:700}
+  .use.gpt .who{color:var(--gpt)} .use.cl .who{color:var(--cl)}
+  .use .why{font-size:15px;color:var(--muted);margin-top:4px}
+  .use[hidden]{display:none}
+  /* Recommandation */
+  .reco{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .reco .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+  .reco .box .if{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+  .reco .box .then{font-size:24px;font-weight:750;margin-bottom:8px}
+  .reco .box.gpt .then{color:var(--gpt)} .reco .box.cl .then{color:var(--cl)} .reco .box.both .then{color:var(--accent)}
+  .reco .box.both{border:2px solid var(--accent)}
+  .test{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-top:22px}
+  .test ol{margin:8px 0 0;padding-left:22px} .test li{margin:6px 0}
+  .data{background:#eef0fb;border:1px solid #d4d8f3;border-radius:14px;padding:22px 26px}
+  .data p{margin:0 0 10px} .data p:last-child{margin:0}
+  footer{margin-top:64px;padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+  footer a{color:var(--muted)}
+  footer ul{padding-left:18px;margin:8px 0 16px}
+  @media (max-width:820px){
+    .duo,.reco{grid-template-columns:1fr}
+    body{font-size:16px}
+    header.hero{padding:48px 0 40px}
+  }
+  @media print{nav.toc,.filters{display:none} header.hero{background:#fff;color:var(--ink)}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Comparatif · Décembre 2026</p>
+    <h1><span class="c">Claude</span> ou <span class="g">ChatGPT</span>&nbsp;?</h1>
+    <p class="lead">Forces, faiblesses et usages des deux assistants d'IA, vus par des ingénieurs pédagogiques et des producteurs de contenu multimédia.</p>
+    <p class="meta">Service PracTice, IMT Business School · Mis à jour le 17 décembre 2026</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sommaire">
+  <div class="wrap">
+    <ul>
+      <li><a href="#vue">Vue d'ensemble</a></li>
+      <li><a href="#pour-contre">Pour et contre</a></li>
+      <li><a href="#usages">Selon la tâche</a></li>
+      <li><a href="#avis">Notre avis</a></li>
+      <li><a href="#donnees">Données</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <div class="notice">
+    <strong>Transparence</strong>
+    Ce comparatif a été rédigé avec l'aide de Claude, l'assistant d'Anthropic, puis relu. Nous avons cherché à rester équitables, y compris sur les faiblesses de Claude. Les offres et les prix changent souvent : vérifiez-les sur les pages officielles avant toute décision d'achat.
+  </div>
+
+  <!-- 1. Vue d'ensemble -->
+  <section id="vue">
+    <h2>Vue d'ensemble</h2>
+    <p class="sub">Les deux outils se valent sur beaucoup de points. Les différences se jouent sur la qualité d'écriture, le multimédia et la façon de produire des ressources.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Critère</th><th class="gpt">ChatGPT (OpenAI)</th><th class="cl">Claude (Anthropic)</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Abonnement individuel</th><td>Plus, environ 20 $ par mois ; Pro à partir de 100 $</td><td>Pro, environ 20 $ par mois ; Max à partir de 100 $</td></tr>
+          <tr><th>Offre d'équipe ou d'établissement</th><td class="win-gpt">Business, Enterprise et <strong>Edu</strong>, une offre éducation bien installée <span class="tag gpt">ChatGPT</span></td><td>Team (de 5 à 150 personnes), Enterprise, Claude for Education</td></tr>
+          <tr><th>Rédaction en français</th><td>Très bonne, avec un style parfois « marketing » reconnaissable</td><td class="win-cl">Excellente : ton naturel et nuancé, consignes de style bien suivies <span class="tag cl">Claude</span></td></tr>
+          <tr><th>Documents longs (syllabus, référentiels, transcriptions)</th><td>Bonne</td><td class="win-cl">Lit de longs documents et reste cohérent du début à la fin <span class="tag cl">Claude</span></td></tr>
+          <tr><th>Génération d'images</th><td class="win-gpt">Native et de bonne qualité : illustrations, schémas, visuels <span class="tag gpt">ChatGPT</span></td><td>Aucune génération d'images native</td></tr>
+          <tr><th>Vidéo</th><td class="win-gpt">Génération de vidéos (Sora) <span class="tag gpt">ChatGPT</span></td><td>Aucune génération native ; passe par des outils tiers (HeyGen, Remotion…)</td></tr>
+          <tr><th>Voix</th><td class="win-gpt">Mode vocal avancé, très abouti <span class="tag gpt">ChatGPT</span></td><td>Mode vocal présent, moins mis en avant</td></tr>
+          <tr><th>Ressources interactives (quiz, simulations, pages web)</th><td>Canvas, correct</td><td class="win-cl">Artefacts : petites applications, quiz et pages interactives prêts à partager <span class="tag cl">Claude</span></td></tr>
+          <tr><th>Agents et automatisation</th><td>Agent ChatGPT, GPTs personnalisés, très grand catalogue</td><td>Cowork (agent de bureau), Claude Code, Skills, connecteurs vers HeyGen, ElevenLabs, Drive… <span class="tag eq">Égalité</span></td></tr>
+          <tr><th>Notoriété</th><td class="win-gpt">Le plus connu ; les étudiants l'utilisent déjà <span class="tag gpt">ChatGPT</span></td><td>Moins connu du grand public, très apprécié des professionnels</td></tr>
+          <tr><th>Limites d'usage</th><td class="win-gpt">Assez généreuses sur Plus <span class="tag gpt">ChatGPT</span></td><td>Atteintes plus vite sur Pro en usage intensif</td></tr>
+          <tr><th>Données et RGPD</th><td>Société américaine. Pas d'entraînement sur les données en Business, Edu et Enterprise</td><td>Société américaine. Mêmes garanties sur Team et Enterprise <span class="tag eq">Égalité</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend">Avantage :<span style="background:var(--gpt-soft);border:1px solid var(--gpt)"></span>ChatGPT<span style="background:var(--cl-soft);border:1px solid var(--cl)"></span>Claude</p>
+  </section>
+
+  <!-- 2. Pour et contre -->
+  <section id="pour-contre">
+    <h2>Pour et contre</h2>
+    <p class="sub">Ce que chaque outil fait le mieux, et ce qui peut gêner au quotidien.</p>
+    <div class="duo">
+      <article class="tool gpt">
+        <h3>ChatGPT</h3>
+        <div class="body">
+          <h4 class="pro">✅ Pour</h4>
+          <ul>
+            <li>Outil « tout-en-un » : texte, image, voix et vidéo au même endroit</li>
+            <li>Génération d'images intégrée, très utile pour les visuels de cours</li>
+            <li>Mode vocal remarquable (jeux de rôle, pratique des langues)</li>
+            <li>Offre Edu reconnue dans l'enseignement supérieur</li>
+            <li>GPTs faciles à créer et à partager avec les étudiants</li>
+          </ul>
+          <h4 class="con">❌ Contre</h4>
+          <ul>
+            <li>Textes au style souvent stéréotypé, à retravailler</li>
+            <li>Gamme de modèles et d'offres qui change sans arrêt, parfois confuse</li>
+            <li>Suit moins bien les consignes fines (charte éditoriale, longueur, ton)</li>
+            <li>Hallucinations encore présentes sur les références bibliographiques</li>
+          </ul>
+        </div>
+      </article>
+      <article class="tool cl">
+        <h3>Claude</h3>
+        <div class="body">
+          <h4 class="pro">✅ Pour</h4>
+          <ul>
+            <li>Qualité d'écriture et de structuration : scénarios pédagogiques, scripts vidéo, consignes</li>
+            <li>Très fiable sur les longs documents</li>
+            <li>Artefacts : quiz, simulations et mini-applications sans coder</li>
+            <li>Respecte précisément les gabarits et les consignes</li>
+            <li>Agents (Cowork, Claude Code) puissants pour produire en série</li>
+            <li>Connecteurs vers HeyGen, ElevenLabs, Google Drive…</li>
+          </ul>
+          <h4 class="con">❌ Contre</h4>
+          <ul>
+            <li><strong>Pas de génération d'images ni de vidéos</strong> : un vrai manque pour des producteurs multimédias</li>
+            <li>Limites d'usage atteintes plus vite sur l'offre Pro</li>
+            <li>Moins connu des étudiants et des collègues</li>
+            <li>Partage d'assistants (équivalent des GPTs) moins grand public</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3. Selon la tâche -->
+  <section id="usages">
+    <h2>Le bon outil selon la tâche</h2>
+    <p class="sub">Les tâches courantes d'un ingénieur pédagogique et d'un producteur de contenu. Filtrez pour voir où chaque outil est le plus adapté.</p>
+    <div class="filters" role="group" aria-label="Filtrer les tâches">
+      <button type="button" data-f="all" aria-pressed="true">Toutes les tâches</button>
+      <button type="button" data-f="cl" aria-pressed="false">Plutôt Claude</button>
+      <button type="button" data-f="gpt" aria-pressed="false">Plutôt ChatGPT</button>
+    </div>
+    <div class="uses">
+      <div class="use cl"><div class="task">Écrire un scénario pédagogique, un syllabus, des objectifs d'apprentissage</div><div class="who">Claude</div><div class="why">Structure, nuance et respect du vocabulaire de l'ingénierie pédagogique.</div></div>
+      <div class="use cl"><div class="task">Écrire un script de capsule vidéo ou de podcast</div><div class="who">Claude</div><div class="why">Ton oral naturel, durée et rythme bien tenus.</div></div>
+      <div class="use gpt"><div class="task">Produire des illustrations, des vignettes, des visuels de diapositives</div><div class="who">ChatGPT</div><div class="why">Génération d'images intégrée, sans autre outil.</div></div>
+      <div class="use gpt"><div class="task">Faire un storyboard illustré</div><div class="who">ChatGPT</div><div class="why">Texte et images des plans dans la même conversation.</div></div>
+      <div class="use cl"><div class="task">Créer un quiz ou une activité interactive à partager</div><div class="who">Claude</div><div class="why">Les artefacts donnent une page interactive prête à envoyer.</div></div>
+      <div class="use gpt"><div class="task">Faire de l'oral ou des jeux de rôle en langue étrangère</div><div class="who">ChatGPT</div><div class="why">Mode vocal plus fluide et plus expressif.</div></div>
+      <div class="use cl"><div class="task">Analyser un gros corpus (retours d'étudiants, transcriptions)</div><div class="who">Claude</div><div class="why">Tient la cohérence sur des centaines de pages.</div></div>
+      <div class="use cl"><div class="task">Automatiser une chaîne de production (script, voix, avatar)</div><div class="who">Claude</div><div class="why">Connecteurs vers HeyGen et ElevenLabs, agents Cowork et Claude Code.</div></div>
+      <div class="use gpt"><div class="task">Proposer un assistant aux étudiants</div><div class="who">ChatGPT</div><div class="why">GPTs simples à partager, offre Edu, outil déjà connu des étudiants.</div></div>
+    </div>
+  </section>
+
+  <!-- 4. Notre avis -->
+  <section id="avis">
+    <h2>Notre avis</h2>
+    <p class="sub">Il n'y a pas de gagnant absolu : le bon choix dépend de ce qui occupe l'essentiel de votre temps.</p>
+    <div class="reco">
+      <div class="box gpt">
+        <div class="if">Si le cœur du métier, c'est le visuel</div>
+        <div class="then">ChatGPT</div>
+        <p>Vous voulez un seul outil pour produire des images, de la voix et de la vidéo : c'est le plus polyvalent.</p>
+      </div>
+      <div class="box cl">
+        <div class="if">Si le cœur du métier, c'est la conception</div>
+        <div class="then">Claude</div>
+        <p>Vous concevez, rédigez, scénarisez, et vous avez déjà des outils dédiés pour l'image et la vidéo (Adobe, HeyGen, ElevenLabs…) : il est nettement meilleur sur le fond pédagogique et les ressources interactives.</p>
+      </div>
+      <div class="box both">
+        <div class="if">Pour une équipe de deux</div>
+        <div class="then">Un de chaque</div>
+        <p>Deux abonnements à environ 20 $ chacun, puis un bilan au bout d'un mois. C'est la meilleure façon de trancher sur pièces.</p>
+      </div>
+    </div>
+    <div class="test">
+      <strong>Le test d'un mois : trois tâches réelles, identiques sur les deux outils</strong>
+      <ol>
+        <li>Le script d'une capsule vidéo de 3 minutes, à partir d'un même support de cours.</li>
+        <li>Un visuel d'illustration pour cette capsule.</li>
+        <li>Une activité interactive (quiz ou étude de cas) pour vérifier les acquis.</li>
+      </ol>
+      Comparez le temps passé, le nombre de retouches et le résultat final.
+    </div>
+  </section>
+
+  <!-- 5. Données -->
+  <section id="donnees">
+    <h2>Et les données ?</h2>
+    <div class="data">
+      <p><strong>Aucun des deux ne doit recevoir de données nominatives d'étudiants</strong> (notes, copies nominatives, informations personnelles), quelle que soit l'offre souscrite.</p>
+      <p>Les deux sociétés sont américaines. Les offres d'équipe et d'établissement (ChatGPT Business, Edu, Enterprise ; Claude Team, Enterprise) excluent l'entraînement des modèles sur vos données, contrairement à certaines offres individuelles où il faut le désactiver dans les réglages.</p>
+      <p>Pour les usages sensibles, l'IA souveraine mutualisée de l'IMT (ILaaS) reste l'alternative à privilégier.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer id="sources">
+  <div class="wrap">
+    <strong>Sources consultées le 17 décembre 2026</strong>
+    <ul>
+      <li><a href="https://chatgpt.com/pricing">Tarifs ChatGPT</a> · <a href="https://help.openai.com/en/articles/9793128-what-is-chatgpt-pro">ChatGPT Pro</a> · <a href="https://it.sdsu.edu/services/ai/chatgpt-compare-plans">Comparatif des offres ChatGPT (SDSU)</a> · <a href="https://uga.teamdynamix.com/TDClient/3190/eitsclientportal/KB/ArticleDet?ID=171695">ChatGPT Edu (UGA)</a></li>
+      <li><a href="https://claude.com/pricing">Tarifs Claude</a> · <a href="https://claude.com/pricing/max">Claude Max</a> · <a href="https://claude.com/pricing/team">Claude Team</a> · <a href="https://www.claude.com/cowork">Claude Cowork</a></li>
+    </ul>
+    Julien MORICE, service PracTice, IMT Business School. Comparatif indicatif, sans lien commercial avec OpenAI ni Anthropic.
+  </div>
+</footer>
+
+<script>
+  const buttons = document.querySelectorAll('.filters button');
+  const uses = document.querySelectorAll('.use');
+  buttons.forEach(b => b.addEventListener('click', () => {
+    buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const f = b.dataset.f;
+    uses.forEach(u => { u.hidden = !(f === 'all' || u.classList.contains(f)); });
+  }));
+</script>
+</body>
+</html>
